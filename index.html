@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Friendly Break — Passeggiate di 40 minuti nella pausa pranzo</title>
+    <meta
+      name="description"
+      content="Passeggiate di 40 minuti nella pausa pranzo per i cani di chi lavora in ufficio. Servizio in fase di test a Milano, Torino e Firenze."
+    />
+    <meta
+      property="og:title"
+      content="Friendly Break — Passeggiate di 40 minuti nella pausa pranzo"
+    />
+    <meta
+      property="og:description"
+      content="Passeggiate di 40 minuti nella pausa pranzo per i cani di chi lavora in ufficio."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: titoli Fraunces, testo Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configurazione Tailwind (Palette B, Mare) -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: '#1F4E79',
+              accent: '#F2B84B',
+              paper: '#F6F8FB',
+              ink: '#1B2430',
+              danger: '#B3261E',
+            },
+            fontFamily: {
+              display: ['Fraunces', 'serif'],
+              body: ['Inter', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./script.js"></script>
+  </head>
+
+  <body class="bg-paper text-ink font-body leading-relaxed selection:bg-accent/40 selection:text-ink">
+    <!-- Barra di navigazione superiore (3 zone: brand, link, azione primaria) -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-ink/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <!-- Zona 1: Brand su una riga -->
+        <a
+          href="#hero"
+          class="font-display text-xl font-semibold tracking-tight text-brand whitespace-nowrap shrink-0"
+        >
+          Friendly Break
+        </a>
+
+        <!-- Zona 2: Link testuali su una riga -->
+        <nav aria-label="Navigazione principale" class="hidden md:flex items-center gap-6 text-sm font-medium text-ink/75">
+          <a href="#come-funziona" class="nav-link hover:text-brand whitespace-nowrap shrink-0">
+            Come funziona
+          </a>
+          <a href="#perche-il-servizio" class="nav-link hover:text-brand whitespace-nowrap shrink-0">
+            Perché il servizio
+          </a>
+          <a href="#prezzi" class="nav-link hover:text-brand whitespace-nowrap shrink-0">
+            Prezzi
+          </a>
+          <a href="#iscrizione" class="nav-link hover:text-brand whitespace-nowrap shrink-0">
+            Iscrizione
+          </a>
+        </nav>
+
+        <!-- Zona 3: Unica azione primaria piena con testo bianco + toggle mobile -->
+        <div class="flex items-center gap-4 shrink-0">
+          <a
+            href="#iscrizione"
+            class="interactive-btn hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-brand hover:bg-[#173B5C] rounded-2xl whitespace-nowrap shrink-0 min-h-[40px]"
+          >
+            Entra in lista d’attesa
+          </a>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Apri menu di navigazione"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-brand text-white hover:bg-[#173B5C]"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer mobile -->
+      <div
+        id="mobile-menu"
+        aria-hidden="true"
+        class="mobile-drawer hidden is-hidden md:hidden bg-white border-b border-ink/10 px-4 py-4"
+      >
+        <nav aria-label="Navigazione mobile" class="flex flex-col gap-2">
+          <a href="#come-funziona" class="px-4 py-2.5 text-sm font-medium text-ink rounded-2xl hover:bg-paper">
+            Come funziona
+          </a>
+          <a href="#perche-il-servizio" class="px-4 py-2.5 text-sm font-medium text-ink rounded-2xl hover:bg-paper">
+            Perché il servizio
+          </a>
+          <a href="#prezzi" class="px-4 py-2.5 text-sm font-medium text-ink rounded-2xl hover:bg-paper">
+            Prezzi
+          </a>
+          <a href="#iscrizione" class="px-4 py-2.5 text-sm font-semibold text-white bg-brand rounded-2xl text-center">
+            Entra in lista d’attesa
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. HERO -->
+      <section id="hero" class="py-12 sm:py-16 lg:py-24 border-b border-ink/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            <!-- Colonna sinistra: Tagline, sottotitolo, CTA e avviso fase di test -->
+            <div class="lg:col-span-7 flex flex-col justify-between">
+              <div>
+                <!-- Avviso esplicito richiesto in K2 -->
+                <p class="mb-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-ink/80">
+                  <span class="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4">
+                    Servizio in fase di test
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>Milano</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Torino</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Firenze</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="tabular-nums">Lun–Ven, 11:30 – 14:30</span>
+                </p>
+
+                <!-- Tagline del Documento Master -->
+                <h1 class="font-display text-ink font-semibold tracking-tight text-balance text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] mb-6">
+                  Passeggiate di 40 minuti nella pausa pranzo per i cani di chi lavora in ufficio
+                </h1>
+
+                <!-- Sottotitolo -->
+                <p class="text-base sm:text-lg text-ink/80 max-w-2xl leading-relaxed mb-8">
+                  Chi lavora in ufficio spesso non riesce a rientrare a casa nella pausa pranzo per portare fuori il cane, lasciandolo solo per troppe ore durante la giornata. Con Friendly Break offriamo un aiuto puntuale e rispettoso tra le 11:30 e le 14:30.
+                </p>
+
+                <!-- Pulsante richiesto: "Entra in lista d’attesa" (pieno con testo bianco) -->
+                <div class="flex flex-wrap items-center gap-4">
+                  <a
+                    href="#iscrizione"
+                    class="interactive-btn inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-white bg-brand hover:bg-[#173B5C] rounded-2xl whitespace-nowrap shrink-0 min-h-[48px]"
+                  >
+                    Entra in lista d’attesa
+                  </a>
+                  <a
+                    href="#come-funziona"
+                    class="text-sm font-semibold text-brand hover:underline underline-offset-4 px-2 py-2 whitespace-nowrap shrink-0"
+                  >
+                    Scopri come funziona
+                  </a>
+                </div>
+              </div>
+
+              <!-- Nota chiara sul target dal Documento Master -->
+              <p class="mt-10 pt-6 border-t border-ink/10 text-sm text-ink/75">
+                Rivolto ai lavoratori in ufficio proprietari di cani. Non attivo per chi non possiede cani o possiede altri animali domestici.
+              </p>
+            </div>
+
+            <!-- Colonna destra: Illustrazione vettoriale e anteprima tono di voce (Sezione 4) -->
+            <div class="lg:col-span-5 flex">
+              <div class="w-full bg-white border border-ink/12 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div class="bg-paper rounded-2xl p-6 border border-ink/10">
+                  <svg
+                    viewBox="0 0 360 165"
+                    class="w-full h-auto"
+                    role="img"
+                    aria-label="Illustrazione di una passeggiata serena di 40 minuti con il cane nella pausa pranzo"
+                  >
+                    <path d="M16 134 H344" stroke="#1B2430" stroke-opacity="0.2" stroke-width="1.5" stroke-linecap="round" />
+                    <path d="M38 134 C60 108, 96 108, 118 134" fill="#1F4E79" fill-opacity="0.14" />
+                    <path d="M225 134 C252 100, 300 100, 326 134" fill="#F2B84B" fill-opacity="0.28" />
+
+                    <!-- Orologio 40 minuti -->
+                    <g transform="translate(274, 46)">
+                      <circle cx="0" cy="0" r="28" fill="#FFFFFF" stroke="#1B2430" stroke-opacity="0.2" stroke-width="1.5" />
+                      <path d="M0 -20 A20 20 0 1 1 -17.3 10" fill="none" stroke="#1F4E79" stroke-width="3.5" stroke-linecap="round" />
+                      <circle cx="0" cy="0" r="2.5" fill="#1B2430" />
+                      <line x1="0" y1="0" x2="0" y2="-11" stroke="#1B2430" stroke-width="1.75" stroke-linecap="round" />
+                      <line x1="0" y1="0" x2="9" y2="5" stroke="#1B2430" stroke-width="1.75" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Guinzaglio e persona -->
+                    <path d="M98 74 Q130 96 156 94" fill="none" stroke="#1B2430" stroke-width="1.75" stroke-linecap="round" />
+                    <circle cx="84" cy="44" r="10" fill="#1F4E79" />
+                    <path d="M72 93 L79 60 Q84 56 91 60 L98 74" fill="none" stroke="#1F4E79" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M79 93 L72 132 M88 93 L98 132" stroke="#1B2430" stroke-width="4" stroke-linecap="round" />
+
+                    <!-- Cane al guinzaglio -->
+                    <g transform="translate(154, 90)">
+                      <path
+                        d="M4 12 C14 10, 32 10, 44 13 L50 2 C53 0, 58 2, 60 6 L65 8 C67 10, 66 14, 62 15 L52 16 L46 28 L46 42 M40 28 L38 42 M14 26 L12 42 M8 24 L4 42 M4 14 C-2 10, -5 6, -4 2"
+                        fill="none"
+                        stroke="#1F4E79"
+                        stroke-width="3.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Anteprima frasi della Sezione 4 -->
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <h2 class="text-sm font-semibold text-brand">
+                      Il nostro tono di voce
+                    </h2>
+                    <span class="text-xs text-ink/70">Amichevole ma professionale</span>
+                  </div>
+
+                  <div class="space-y-2 mb-4">
+                    <p
+                      id="phrase-one-text"
+                      class="text-sm text-ink bg-paper border border-ink/10 rounded-2xl px-4 py-3 font-medium"
+                    >
+                      “È ora di fare una bella passeggiata, [nome del cane].”
+                    </p>
+                    <p
+                      id="phrase-two-text"
+                      class="text-sm text-ink bg-paper border border-ink/10 rounded-2xl px-4 py-3 font-medium"
+                    >
+                      “Se ti comporti bene avrai una bella ricompensa, [nome del cane].”
+                    </p>
+                  </div>
+
+                  <label for="dog-name-input" class="block text-xs font-medium text-ink/75 mb-2">
+                    Prova con il nome del tuo cane
+                  </label>
+                  <div class="flex items-center gap-2">
+                    <input
+                      id="dog-name-input"
+                      type="text"
+                      maxlength="28"
+                      placeholder="Scrivi il nome del cane"
+                      class="w-full min-h-[44px] px-4 py-2 text-sm text-ink bg-white border border-ink/20 rounded-2xl placeholder:text-ink/50 focus:border-brand focus:outline-none"
+                    />
+                    <button
+                      id="reset-dog-name"
+                      type="button"
+                      class="interactive-btn hidden px-4 py-2 min-h-[44px] text-xs font-semibold text-white bg-brand hover:bg-[#173B5C] rounded-2xl whitespace-nowrap shrink-0"
+                    >
+                      Ripristina
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Striscia informativa a 4 colonne a tutta larghezza -->
+          <dl class="mt-12 pt-8 border-t border-ink/10 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <div>
+              <dt class="text-xs font-medium text-ink/70 mb-1">Durata uscita</dt>
+              <dd class="font-display text-xl sm:text-2xl font-semibold text-ink tabular-nums">40 minuti</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium text-ink/70 mb-1">Giorni attivi</dt>
+              <dd class="font-display text-xl sm:text-2xl font-semibold text-ink">Dal lunedì al venerdì</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium text-ink/70 mb-1">Orari di attività</dt>
+              <dd class="font-display text-xl sm:text-2xl font-semibold text-ink tabular-nums">11:30 – 14:30</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium text-ink/70 mb-1">Aree iniziali</dt>
+              <dd class="font-display text-xl sm:text-2xl font-semibold text-ink">Milano, Torino, Firenze</dd>
+            </div>
+          </dl>
+
+          <!-- Linea degli orari su 24 ore con orari sopra la linea per Milano, Torino e Firenze -->
+          <div class="mt-8 bg-white border border-ink/12 rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+              <div>
+                <h2 class="text-sm font-semibold text-ink">
+                  Orari della giornata (24 ore) — Milano, Torino e Firenze
+                </h2>
+                <p class="text-xs text-ink/70">
+                  Dal lunedì al venerdì · Passeggiate di 40 minuti nella fascia evidenziata
+                </p>
+              </div>
+              <p class="text-sm font-semibold text-brand tabular-nums">
+                Fascia attiva: 11:30 – 14:30
+              </p>
+            </div>
+
+            <!-- Intestazione orari sopra la linea della giornata -->
+            <div class="grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-2 sm:gap-4 items-end mb-2">
+              <div class="hidden sm:block text-xs font-medium text-ink/65 pb-1">
+                Città
+              </div>
+              <div>
+                <!-- Etichetta fascia 11:30 - 14:30 sopra la scala oraria -->
+                <div class="relative h-6 mb-1" aria-hidden="true">
+                  <div
+                    class="absolute top-0 -translate-x-1/2 px-2.5 py-0.5 rounded-2xl bg-accent text-ink text-xs font-semibold tabular-nums whitespace-nowrap"
+                    style="left: 54.1667%;"
+                  >
+                    11:30 – 14:30
+                  </div>
+                </div>
+                <!-- Scala delle 24 ore sopra le barre -->
+                <div class="relative h-5 text-xs text-ink/70 tabular-nums font-medium" aria-hidden="true">
+                  <span class="absolute left-0">00:00</span>
+                  <span class="absolute -translate-x-1/2" style="left: 25%;">06:00</span>
+                  <span class="absolute -translate-x-1/2" style="left: 50%;">12:00</span>
+                  <span class="absolute -translate-x-1/2" style="left: 75%;">18:00</span>
+                  <span class="absolute right-0">24:00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Linee della giornata per Milano, Torino e Firenze -->
+            <div class="space-y-3">
+              <!-- Milano -->
+              <div class="grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-1.5 sm:gap-4 items-center">
+                <div class="flex items-center justify-between sm:block">
+                  <span class="text-sm font-semibold text-ink">Milano</span>
+                  <span class="sm:hidden text-xs font-semibold text-brand tabular-nums">11:30 – 14:30</span>
+                </div>
+                <div
+                  class="relative h-9 bg-paper border border-ink/15 rounded-2xl overflow-hidden"
+                  role="img"
+                  aria-label="Milano: linea oraria 24 ore con servizio attivo evidenziato dalle 11:30 alle 14:30"
+                >
+                  <div class="absolute inset-0 grid grid-cols-12 pointer-events-none" aria-hidden="true">
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div></div>
+                  </div>
+                  <div
+                    class="absolute top-0 bottom-0 bg-brand border-x-2 border-accent flex items-center justify-center"
+                    style="left: 47.9167%; width: 12.5%;"
+                  >
+                    <span class="w-full h-1.5 bg-accent/90 mx-1 rounded-2xl" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Torino -->
+              <div class="grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-1.5 sm:gap-4 items-center">
+                <div class="flex items-center justify-between sm:block">
+                  <span class="text-sm font-semibold text-ink">Torino</span>
+                  <span class="sm:hidden text-xs font-semibold text-brand tabular-nums">11:30 – 14:30</span>
+                </div>
+                <div
+                  class="relative h-9 bg-paper border border-ink/15 rounded-2xl overflow-hidden"
+                  role="img"
+                  aria-label="Torino: linea oraria 24 ore con servizio attivo evidenziato dalle 11:30 alle 14:30"
+                >
+                  <div class="absolute inset-0 grid grid-cols-12 pointer-events-none" aria-hidden="true">
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div></div>
+                  </div>
+                  <div
+                    class="absolute top-0 bottom-0 bg-brand border-x-2 border-accent flex items-center justify-center"
+                    style="left: 47.9167%; width: 12.5%;"
+                  >
+                    <span class="w-full h-1.5 bg-accent/90 mx-1 rounded-2xl" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Firenze -->
+              <div class="grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-1.5 sm:gap-4 items-center">
+                <div class="flex items-center justify-between sm:block">
+                  <span class="text-sm font-semibold text-ink">Firenze</span>
+                  <span class="sm:hidden text-xs font-semibold text-brand tabular-nums">11:30 – 14:30</span>
+                </div>
+                <div
+                  class="relative h-9 bg-paper border border-ink/15 rounded-2xl overflow-hidden"
+                  role="img"
+                  aria-label="Firenze: linea oraria 24 ore con servizio attivo evidenziato dalle 11:30 alle 14:30"
+                >
+                  <div class="absolute inset-0 grid grid-cols-12 pointer-events-none" aria-hidden="true">
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div class="border-r border-ink/10"></div>
+                    <div></div>
+                  </div>
+                  <div
+                    class="absolute top-0 bottom-0 bg-brand border-x-2 border-accent flex items-center justify-center"
+                    style="left: 47.9167%; width: 12.5%;"
+                  >
+                    <span class="w-full h-1.5 bg-accent/90 mx-1 rounded-2xl" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. COME FUNZIONA (IN TRE PASSI) -->
+      <section id="come-funziona" class="py-16 sm:py-20 lg:py-24 bg-white border-b border-ink/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-12">
+            <p class="text-sm font-semibold text-brand mb-2">Come funziona</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink text-balance mb-4">
+              Tre passi semplici per la passeggiata nella pausa pranzo
+            </h2>
+            <p class="text-base text-ink/80 leading-relaxed">
+              Un servizio organizzato intorno agli orari di chi lavora in ufficio, nelle tre aree iniziali di Milano, Torino e Firenze.
+            </p>
+          </div>
+
+          <!-- Tre passi in griglia equilibrata -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <article class="bg-paper border border-ink/12 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <p class="font-display text-2xl font-semibold text-brand tabular-nums mb-4">01.</p>
+                <h3 class="text-lg font-semibold text-ink mb-2">
+                  Verifica la città e gli orari
+                </h3>
+                <p class="text-sm sm:text-base text-ink/80 leading-relaxed">
+                  Il servizio è pensato per chi lavora in ufficio nelle aree iniziali di Milano, Torino e Firenze, dal lunedì al venerdì nella fascia dalle 11:30 alle 14:30.
+                </p>
+              </div>
+            </article>
+
+            <article class="bg-paper border border-ink/12 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <p class="font-display text-2xl font-semibold text-brand tabular-nums mb-4">02.</p>
+                <h3 class="text-lg font-semibold text-ink mb-2">
+                  Scegli la formula per il tuo cane
+                </h3>
+                <p class="text-sm sm:text-base text-ink/80 leading-relaxed">
+                  Puoi indicare la passeggiata singola oppure il pacchetto settimanale da cinque uscite, riservato esclusivamente ai proprietari di cani.
+                </p>
+              </div>
+            </article>
+
+            <article class="bg-paper border border-ink/12 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <p class="font-display text-2xl font-semibold text-brand tabular-nums mb-4">03.</p>
+                <h3 class="text-lg font-semibold text-ink mb-2">
+                  Uscita di 40 minuti nella pausa pranzo
+                </h3>
+                <p class="text-sm sm:text-base text-ink/80 leading-relaxed">
+                  Durante la fascia tra le 11:30 e le 14:30 il cane esce per 40 minuti con puntualità, sicurezza, gentilezza e rispetto, evitando troppe ore da solo.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Selettore interattivo delle aree iniziali -->
+          <div class="bg-paper border border-ink/12 rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5">
+              <h3 class="text-base font-semibold text-ink mb-2">
+                Prime tre aree attive per la fase di test
+              </h3>
+              <p class="text-sm text-ink/75 mb-4">
+                Seleziona una città per visualizzare gli orari e le condizioni del servizio.
+              </p>
+              <div
+                role="tablist"
+                aria-label="Aree iniziali del servizio"
+                class="grid grid-cols-3 gap-2 p-1.5 bg-white border border-ink/12 rounded-2xl"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  tabindex="0"
+                  data-city="Milano"
+                  class="city-tab py-2.5 px-3 text-sm font-semibold rounded-2xl whitespace-nowrap"
+                >
+                  Milano
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-city="Torino"
+                  class="city-tab py-2.5 px-3 text-sm font-semibold text-ink/80 hover:text-ink rounded-2xl whitespace-nowrap"
+                >
+                  Torino
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-city="Firenze"
+                  class="city-tab py-2.5 px-3 text-sm font-semibold text-ink/80 hover:text-ink rounded-2xl whitespace-nowrap"
+                >
+                  Firenze
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-white border border-ink/10 rounded-2xl p-6">
+              <h4 id="city-summary-title" class="text-base font-semibold text-brand mb-2">
+                Area iniziale: Milano
+              </h4>
+              <p id="city-summary-description" class="text-sm text-ink/80 leading-relaxed mb-4">
+                Area iniziale attiva nella fase di test: passeggiate di 40 minuti dal lunedì al venerdì, tra le 11:30 e le 14:30, dedicate ai cani di chi lavora in ufficio.
+              </p>
+                <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-ink/10 text-sm">
+                  <div>
+                    <dt class="text-xs text-ink/70">Giorni</dt>
+                    <dd class="font-semibold text-ink">Lun – Ven</dd>
+                  </div>
+                  <div>
+                    <dt class="text-xs text-ink/70">Fascia oraria</dt>
+                    <dd class="font-semibold text-ink tabular-nums">11:30 – 14:30</dd>
+                  </div>
+                  <div>
+                    <dt class="text-xs text-ink/70">Durata</dt>
+                    <dd class="font-semibold text-ink tabular-nums">40 minuti</dd>
+                  </div>
+                  <div>
+                    <dt class="text-xs text-ink/70">Destinatari</dt>
+                    <dd class="font-semibold text-ink">Solo cani</dd>
+                  </div>
+                </dl>
+
+                <!-- Mini linea 24h con orari sopra la barra -->
+                <div class="mt-4 pt-4 border-t border-ink/10">
+                  <div class="flex items-center justify-between text-xs text-ink/70 mb-2 tabular-nums">
+                    <span>Copertura sulle 24 ore</span>
+                    <span class="font-semibold text-brand">11:30 – 14:30</span>
+                  </div>
+                  <div class="flex justify-between text-[11px] text-ink/65 tabular-nums mb-1">
+                    <span>00:00</span>
+                    <span>06:00</span>
+                    <span>12:00</span>
+                    <span>18:00</span>
+                    <span>24:00</span>
+                  </div>
+                  <div class="relative h-3 bg-paper border border-ink/12 rounded-2xl overflow-hidden" aria-hidden="true">
+                    <div
+                      class="absolute top-0 bottom-0 bg-brand border-x border-accent"
+                      style="left: 47.9167%; width: 12.5%;"
+                    ></div>
+                  </div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PERCHÉ IL SERVIZIO (I TRE VANTAGGI DELLA SEZIONE 3) -->
+      <section id="perche-il-servizio" class="py-16 sm:py-20 lg:py-24 bg-paper border-b border-ink/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-12">
+            <p class="text-sm font-semibold text-brand mb-2">Perché il servizio</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink text-balance mb-4">
+              Tre vantaggi concreti per te e per il tuo cane
+            </h2>
+            <p class="text-base text-ink/80 leading-relaxed">
+              Ogni uscita si fonda su puntualità, benessere, sicurezza, gentilezza e rispetto.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <!-- I tre vantaggi della Sezione 3 del Master Document -->
+            <div class="lg:col-span-7 grid grid-cols-1 gap-4">
+              <article class="bg-white border border-ink/12 rounded-2xl p-6 sm:p-8">
+                <p class="text-xs font-semibold text-brand mb-2 tabular-nums">Vantaggio 01</p>
+                <h3 class="text-xl font-semibold text-ink mb-2">
+                  Lavorare tranquillo fino a fine giornata
+                </h3>
+                <p class="text-sm sm:text-base text-ink/80 leading-relaxed">
+                  Il padrone può lavorare tranquillo fino alla fine dei suoi orari di lavoro.
+                </p>
+              </article>
+
+              <article class="bg-white border border-ink/12 rounded-2xl p-6 sm:p-8">
+                <p class="text-xs font-semibold text-brand mb-2 tabular-nums">Vantaggio 02</p>
+                <h3 class="text-xl font-semibold text-ink mb-2">
+                  Precisione e rispetto degli orari
+                </h3>
+                <p class="text-sm sm:text-base text-ink/80 leading-relaxed">
+                  Il servizio è puntuale e preciso nei compiti da eseguire.
+                </p>
+              </article>
+
+              <article class="bg-white border border-ink/12 rounded-2xl p-6 sm:p-8">
+                <p class="text-xs font-semibold text-brand mb-2 tabular-nums">Vantaggio 03</p>
+                <h3 class="text-xl font-semibold text-ink mb-2">
+                  Meno tempo da solo, meno stress
+                </h3>
+                <p class="text-sm sm:text-base text-ink/80 leading-relaxed">
+                  Il cane evita di restare da solo troppo a lungo, riducendo lo stress.
+                </p>
+              </article>
+            </div>
+
+            <!-- Riquadro valori della Sezione 4 -->
+            <div class="lg:col-span-5 flex">
+              <div class="w-full bg-brand text-white rounded-2xl p-8 flex flex-col justify-between">
+                <div>
+                  <p class="text-sm font-medium text-accent mb-3">
+                    Cura e attenzione
+                  </p>
+                  <h3 class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-balance mb-4">
+                    Un rapporto amichevole ma professionale
+                  </h3>
+                  <p class="text-sm sm:text-base text-white/90 leading-relaxed mb-8">
+                    Accogliamo ogni cane con calma e delicatezza, escludendo qualsiasi atteggiamento brusco o irrispettoso verso gli animali.
+                  </p>
+                </div>
+
+                <div class="pt-6 border-t border-white/20">
+                  <p class="text-xs font-medium text-white/80 mb-3">
+                    Le parole chiave del nostro approccio
+                  </p>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4 text-sm font-medium text-white">
+                    <li class="py-1 border-b border-white/15">Puntualità</li>
+                    <li class="py-1 border-b border-white/15">Benessere</li>
+                    <li class="py-1 border-b border-white/15">Sicurezza</li>
+                    <li class="py-1 border-b border-white/15">Gentilezza</li>
+                    <li class="py-1 border-b border-white/15 sm:col-span-2">Rispetto</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PREZZI (VOCI DELLA SEZIONE 3 + NOTA INDICATIVA) -->
+      <section id="prezzi" class="py-16 sm:py-20 lg:py-24 bg-white border-b border-ink/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-12">
+            <p class="text-sm font-semibold text-brand mb-2">Prezzi</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink text-balance mb-4">
+              Le formule previste per il servizio
+            </h2>
+            <p class="text-base text-ink/80 leading-relaxed">
+              Due opzioni semplici per uscite da 40 minuti dal lunedì al venerdì, tra le 11:30 e le 14:30.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+            <!-- Passeggiata singola -->
+            <article
+              data-plan="singola"
+              class="formula-card bg-paper border border-ink/12 rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-baseline justify-between gap-4 mb-4">
+                  <h3 class="font-display text-2xl font-semibold text-ink">
+                    Passeggiata singola
+                  </h3>
+                  <span class="text-sm font-medium text-ink/75 whitespace-nowrap tabular-nums">
+                    1 uscita da 40 minuti
+                  </span>
+                </div>
+
+                <p class="font-display text-4xl font-semibold text-brand tabular-nums mb-4">
+                  25,99 €
+                </p>
+
+                <dl class="space-y-3 pt-5 border-t border-ink/10 text-sm mb-8">
+                  <div class="flex items-center justify-between gap-4">
+                    <dt class="text-ink/75">Durata e frequenza</dt>
+                    <dd class="font-semibold text-ink tabular-nums">1 uscita da 40 minuti</dd>
+                  </div>
+                  <div class="flex items-center justify-between gap-4">
+                    <dt class="text-ink/75">Giorni e orari</dt>
+                    <dd class="font-semibold text-ink tabular-nums">Lun–Ven, 11:30 – 14:30</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <button
+                type="button"
+                aria-pressed="false"
+                class="formula-select-btn interactive-btn w-full min-h-[48px] px-6 py-3 text-sm font-semibold text-white bg-brand hover:bg-[#173B5C] rounded-2xl whitespace-nowrap"
+              >
+                Scegli questa formula
+              </button>
+            </article>
+
+            <!-- Pacchetto settimanale -->
+            <article
+              data-plan="settimanale"
+              class="formula-card is-selected bg-paper border border-ink/12 rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-baseline justify-between gap-4 mb-4">
+                  <h3 class="font-display text-2xl font-semibold text-ink">
+                    Pacchetto settimanale
+                  </h3>
+                  <span class="text-sm font-semibold text-brand whitespace-nowrap tabular-nums">
+                    5 uscite (Lun–Ven)
+                  </span>
+                </div>
+
+                <p class="font-display text-4xl font-semibold text-brand tabular-nums mb-4">
+                  50,00 €
+                </p>
+
+                <dl class="space-y-3 pt-5 border-t border-ink/10 text-sm mb-8">
+                  <div class="flex items-center justify-between gap-4">
+                    <dt class="text-ink/75">Durata e frequenza</dt>
+                    <dd class="font-semibold text-ink tabular-nums">5 uscite da 40 minuti (Lun–Ven)</dd>
+                  </div>
+                  <div class="flex items-center justify-between gap-4">
+                    <dt class="text-ink/75">Giorni e orari</dt>
+                    <dd class="font-semibold text-ink tabular-nums">Lun–Ven, 11:30 – 14:30</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <button
+                type="button"
+                aria-pressed="true"
+                class="formula-select-btn interactive-btn w-full min-h-[48px] px-6 py-3 text-sm font-semibold text-white bg-brand hover:bg-[#173B5C] rounded-2xl whitespace-nowrap"
+              >
+                Formula selezionata
+              </button>
+            </article>
+          </div>
+
+          <!-- Nota prezzi richiesta in K2 -->
+          <p class="mt-6 text-sm font-medium text-ink/75">
+            Nota: prezzi indicativi, da confermare dopo il test.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. FORM DI ISCRIZIONE (BLOCCO K3) -->
+      <section id="iscrizione" class="py-16 sm:py-20 lg:py-24 bg-paper">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="lg:col-span-5">
+              <p class="text-sm font-semibold text-brand mb-2">Lista d’attesa</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink text-balance mb-4">
+                Entra in lista d’attesa per la fase di test
+              </h2>
+              <p class="text-base text-ink/80 leading-relaxed mb-6">
+                Stiamo verificando l’interesse nelle prime tre aree di Milano, Torino e Firenze per le passeggiate di 40 minuti nella pausa pranzo.
+              </p>
+              <div class="bg-white border border-ink/12 rounded-2xl p-6 text-sm text-ink/80 space-y-2">
+                <p class="font-semibold text-ink">Prima di iscriverti:</p>
+                <p>Il servizio è riservato ai lavoratori in ufficio proprietari di cani.</p>
+                <p>Le uscite si svolgono dal lunedì al venerdì, dalle 11:30 alle 14:30.</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="bg-white border border-ink/12 rounded-2xl p-6 sm:p-8">
+                <form id="waitlist-form" novalidate class="space-y-6">
+                  <!-- Campo nascosto gruppo (K3) -->
+                  <input type="hidden" name="gruppo" value="Pausa Zampa" />
+
+                  <div>
+                    <label for="waitlist-nome" class="block text-sm font-semibold text-ink mb-2">
+                      Come ti chiami
+                    </label>
+                    <input
+                      id="waitlist-nome"
+                      name="nome"
+                      type="text"
+                      required
+                      autocomplete="name"
+                      placeholder="Il tuo nome"
+                      class="w-full min-h-[48px] px-4 py-3 text-sm text-ink bg-paper border border-ink/20 rounded-2xl placeholder:text-ink/50 focus:border-brand focus:outline-none"
+                    />
+                    <p id="nome-error" class="hidden mt-2 text-xs font-medium text-danger" role="alert"></p>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                      <label for="waitlist-email" class="block text-sm font-semibold text-ink mb-2">
+                        La tua email
+                      </label>
+                      <input
+                        id="waitlist-email"
+                        name="email"
+                        type="email"
+                        required
+                        autocomplete="email"
+                        placeholder="nome@esempio.it"
+                        class="w-full min-h-[48px] px-4 py-3 text-sm text-ink bg-paper border border-ink/20 rounded-2xl placeholder:text-ink/50 focus:border-brand focus:outline-none"
+                      />
+                      <p id="email-error" class="hidden mt-2 text-xs font-medium text-danger" role="alert"></p>
+                    </div>
+
+                    <div>
+                      <label for="waitlist-zona" class="block text-sm font-semibold text-ink mb-2">
+                        Dove lavori
+                      </label>
+                      <select
+                        id="waitlist-zona"
+                        name="zona"
+                        required
+                        class="w-full min-h-[48px] px-4 py-3 text-sm text-ink bg-paper border border-ink/20 rounded-2xl focus:border-brand focus:outline-none"
+                      >
+                        <option value="">Seleziona una zona</option>
+                        <option value="Milano">Milano</option>
+                        <option value="Torino">Torino</option>
+                        <option value="Firenze">Firenze</option>
+                      </select>
+                      <p id="zona-error" class="hidden mt-2 text-xs font-medium text-danger" role="alert"></p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <label for="waitlist-messaggio" class="block text-sm font-semibold text-ink">
+                        Lasciaci un tuo suggerimento
+                      </label>
+                      <span id="messaggio-counter" class="text-xs text-ink/65 tabular-nums">
+                        0 / 300
+                      </span>
+                    </div>
+                    <textarea
+                      id="waitlist-messaggio"
+                      name="messaggio"
+                      rows="3"
+                      maxlength="300"
+                      placeholder="Facoltativo (massimo 300 caratteri)"
+                      class="w-full px-4 py-3 text-sm text-ink bg-paper border border-ink/20 rounded-2xl placeholder:text-ink/50 focus:border-brand focus:outline-none resize-y"
+                    ></textarea>
+                    <p id="messaggio-error" class="hidden mt-2 text-xs font-medium text-danger" role="alert"></p>
+                  </div>
+
+                  <div>
+                    <div class="flex items-start gap-3">
+                      <input
+                        id="waitlist-consenso"
+                        name="consenso"
+                        type="checkbox"
+                        required
+                        class="mt-1 w-4 h-4 rounded accent-[#1F4E79] shrink-0"
+                      />
+                      <label for="waitlist-consenso" class="text-sm text-ink/85 cursor-pointer">
+                        Accetto che i miei dati siano usati solo per questo esercizio didattico
+                      </label>
+                    </div>
+                    <p id="consenso-error" class="hidden mt-2 text-xs font-medium text-danger" role="alert"></p>
+                  </div>
+
+                  <p id="form-submit-error" class="hidden text-sm font-medium text-danger bg-danger/10 border border-danger/25 rounded-2xl px-4 py-3" role="alert"></p>
+
+                  <button
+                    id="waitlist-submit-btn"
+                    type="submit"
+                    class="interactive-btn w-full min-h-[48px] px-6 py-3.5 text-sm font-semibold text-white bg-brand hover:bg-[#173B5C] rounded-2xl"
+                  >
+                    Entra in lista d’attesa
+                  </button>
+                </form>
+
+                <!-- Pannello conferma dopo invio positivo -->
+                <div id="waitlist-feedback" class="hidden bg-paper border border-brand/30 rounded-2xl p-6" role="status" aria-live="polite">
+                  <h3 id="waitlist-feedback-title" class="font-display text-xl font-semibold text-brand mb-2"></h3>
+                  <p id="waitlist-feedback-text" class="text-sm text-ink/85 leading-relaxed mb-6"></p>
+                  <button
+                    id="waitlist-reset-btn"
+                    type="button"
+                    class="interactive-btn min-h-[44px] px-5 py-2.5 text-sm font-semibold text-white bg-brand hover:bg-[#173B5C] rounded-2xl"
+                  >
+                    Invia una nuova richiesta
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6. FOOTER CON NOTA RICHIESTA -->
+    <footer class="bg-white border-t border-ink/10 py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <p class="font-display text-lg font-semibold text-brand">Friendly Break</p>
+          <p class="text-sm text-ink/75 mt-1">
+            Passeggiate di 40 minuti nella pausa pranzo per i cani di chi lavora in ufficio.
+          </p>
+          <p class="text-xs font-medium text-ink/70 mt-2">
+            esercizio didattico, dati usati solo per l’esercizio
+          </p>
+        </div>
+
+        <nav aria-label="Collegamenti footer" class="flex flex-wrap items-center gap-6 text-sm text-ink/75">
+          <a href="#hero" class="hover:text-brand whitespace-nowrap">Inizio</a>
+          <a href="#come-funziona" class="hover:text-brand whitespace-nowrap">Come funziona</a>
+          <a href="#perche-il-servizio" class="hover:text-brand whitespace-nowrap">Perché il servizio</a>
+          <a href="#prezzi" class="hover:text-brand whitespace-nowrap">Prezzi</a>
+          <a href="#iscrizione" class="hover:text-brand whitespace-nowrap">Iscrizione</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
