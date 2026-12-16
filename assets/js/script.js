@@ -5,7 +5,7 @@ const WEBHOOK_URL = 'INCOLLA_QUI_L_INDIRIZZO_DI_PRODUZIONE_DEL_WEBHOOK';
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNavigation();
   initSectionObserver();
-  initDogPhrasePreview();
+  initDogServiceCustomization();
   initCityTabs();
   initPricingSelector();
   initWaitlistForm();
@@ -48,7 +48,7 @@ function initMobileNavigation() {
 
 function initSectionObserver() {
   const navLinks = Array.from(document.querySelectorAll('header nav a.nav-link'));
-  const sections = ['come-funziona', 'perche-il-servizio', 'prezzi', 'iscrizione']
+  const sections = ['come-funziona', 'perche-il-servizio', 'personalizza', 'prezzi', 'iscrizione']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -84,41 +84,52 @@ function initSectionObserver() {
   sections.forEach((section) => observer.observe(section));
 }
 
-function initDogPhrasePreview() {
-  const input = document.getElementById('dog-name-input');
-  const resetBtn = document.getElementById('reset-dog-name');
-  const phraseOneEl = document.getElementById('phrase-one-text');
-  const phraseTwoEl = document.getElementById('phrase-two-text');
+function initDogServiceCustomization() {
+  const routeRequest = document.getElementById('custom-route-request');
+  const routePreview = document.getElementById('route-preview');
+  const routeTitle = document.getElementById('route-preview-title');
+  const routeDescription = document.getElementById('route-preview-description');
+  const routeCharge = document.getElementById('route-preview-charge');
+  const waitlistRoute = document.getElementById('waitlist-percorso');
 
-  if (!input || !phraseOneEl || !phraseTwoEl) return;
+  if (!routeRequest || !routePreview || !routeTitle || !routeDescription || !routeCharge) {
+    return;
+  }
 
-  const updatePhrases = () => {
-    const rawValue = input.value.trim();
-    const dogLabel = rawValue.length > 0 ? rawValue : '[nome del cane]';
-
-    phraseOneEl.textContent = `“È ora di fare una bella passeggiata, ${dogLabel}.”`;
-    phraseTwoEl.textContent = `“Se ti comporti bene avrai una bella ricompensa, ${dogLabel}.”`;
-
-    if (resetBtn) {
-      resetBtn.classList.toggle('hidden', rawValue.length === 0);
+  const updateRoutePreview = () => {
+    const isRequested = routeRequest.checked;
+    routePreview.classList.toggle('is-selected', isRequested);
+    if (routeTitle) {
+      routeTitle.textContent = isRequested
+        ? 'Percorso personalizzato richiesto'
+        : 'Percorso personalizzato per il tuo cane';
+    }
+    if (routeDescription) {
+      routeDescription.textContent = isRequested
+        ? 'La tua richiesta è stata aggiunta: il percorso verrà definito insieme al servizio prima dell’uscita.'
+        : 'Seleziona il servizio per aggiungere alla tua richiesta un percorso creato sulle esigenze del tuo cane.';
+    }
+    routeCharge.textContent = isRequested
+      ? 'Extra a pagamento richiesto · costo da concordare'
+      : 'Extra a pagamento · costo da concordare';
+    if (waitlistRoute) {
+      waitlistRoute.value = isRequested ? routeRequest.value : 'Non richiesto';
     }
   };
 
-  input.addEventListener('input', updatePhrases);
+  routeRequest.addEventListener('change', updateRoutePreview);
+  updateRoutePreview();
 
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      input.value = '';
-      updatePhrases();
-      input.focus();
-    });
-  }
-
-  updatePhrases();
+  document.getElementById('waitlist-form')?.addEventListener('reset', () => {
+    window.setTimeout(() => {
+      updateRoutePreview();
+    }, 0);
+  });
 }
 
 function initCityTabs() {
   const tabs = Array.from(document.querySelectorAll('.city-tab[role="tab"]'));
+  const mapMarkers = Array.from(document.querySelectorAll('.city-map-marker[data-city]'));
   const cityTitle = document.getElementById('city-summary-title');
   const cityDescription = document.getElementById('city-summary-description');
 
@@ -126,29 +137,32 @@ function initCityTabs() {
 
   const cityNotes = {
     Milano:
-      'Area iniziale attiva nella fase di test: passeggiate di 40 minuti dal lunedì al venerdì, tra le 11:30 e le 14:30, dedicate ai cani di chi lavora in ufficio.',
-    Torino:
-      'Area iniziale attiva nella fase di test: passeggiate di 40 minuti dal lunedì al venerdì, nella pausa pranzo dalle 11:30 alle 14:30, con puntualità e rispetto.',
+      'Servizio in fase di test a Milano: passeggiate di 40 minuti dal lunedì al venerdì, tra le 7:30 e le 22:00, secondo disponibilità locale.',
     Firenze:
-      'Area iniziale attiva nella fase di test: passeggiate di 40 minuti dal lunedì al venerdì, dalle 11:30 alle 14:30, per il benessere del cane durante la giornata lavorativa.',
+      'Servizio in fase di test a Firenze: passeggiate di 40 minuti dal lunedì al venerdì, tra le 7:30 e le 22:00, secondo disponibilità locale.',
+    Roma:
+      'Servizio in fase di test a Roma: passeggiate di 40 minuti dal lunedì al venerdì, tra le 7:30 e le 22:00, secondo disponibilità locale.',
   };
 
-  const selectCity = (selectedTab) => {
-    const cityName = selectedTab.dataset.city;
-    if (!cityName) return;
+  const selectCity = (cityName) => {
+    const selectedTab = tabs.find((tab) => tab.dataset.city === cityName);
+    if (!selectedTab || !cityNotes[cityName]) return;
 
     tabs.forEach((tab) => {
       const isSelected = tab === selectedTab;
       tab.setAttribute('aria-selected', String(isSelected));
       tab.setAttribute('tabindex', isSelected ? '0' : '-1');
     });
+    mapMarkers.forEach((marker) => {
+      marker.setAttribute('aria-pressed', String(marker.dataset.city === cityName));
+    });
 
-    cityTitle.textContent = `Area iniziale: ${cityName}`;
-    cityDescription.textContent = cityNotes[cityName] || cityNotes.Milano;
+    cityTitle.textContent = `Servizio a ${cityName}`;
+    cityDescription.textContent = cityNotes[cityName];
   };
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectCity(tab));
+    tab.addEventListener('click', () => selectCity(tab.dataset.city));
 
     tab.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
@@ -156,18 +170,40 @@ function initCityTabs() {
         const direction = event.key === 'ArrowRight' ? 1 : -1;
         const nextIndex = (index + direction + tabs.length) % tabs.length;
         tabs[nextIndex].focus();
-        selectCity(tabs[nextIndex]);
+        selectCity(tabs[nextIndex].dataset.city);
       }
     });
   });
+
+  mapMarkers.forEach((marker) => {
+    marker.addEventListener('click', () => selectCity(marker.dataset.city));
+    marker.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectCity(marker.dataset.city);
+      }
+    });
+  });
+
+  selectCity(tabs[0].dataset.city);
 }
 
 function initPricingSelector() {
   const cards = Array.from(document.querySelectorAll('.formula-card'));
+  const detailsDialog = document.getElementById('plan-details-dialog');
+  const dialogTitle = document.getElementById('plan-dialog-title');
+  const dialogPrice = document.getElementById('plan-dialog-price');
+  const dialogUnitPrice = document.getElementById('plan-dialog-unit-price');
+  const dialogFrequency = document.getElementById('plan-dialog-frequency');
+  const dialogSchedule = document.getElementById('plan-dialog-schedule');
+  const closeButtons = [
+    document.getElementById('plan-dialog-close'),
+    document.getElementById('plan-dialog-confirm'),
+  ].filter(Boolean);
 
   if (!cards.length) return;
 
-  const applyPlan = (planKey, shouldScrollToForm = false) => {
+  const applyPlan = (planKey, showDetails = true) => {
     cards.forEach((card) => {
       const isMatch = card.dataset.plan === planKey;
       card.classList.toggle('is-selected', isMatch);
@@ -178,18 +214,44 @@ function initPricingSelector() {
       }
     });
 
-    if (shouldScrollToForm) {
-      const formSection = document.getElementById('iscrizione');
-      if (formSection) {
-        formSection.scrollIntoView({ behavior: 'smooth' });
-      }
+    const selectedCard = cards.find((card) => card.dataset.plan === planKey);
+    if (
+      !showDetails ||
+      !selectedCard ||
+      !detailsDialog ||
+      !dialogTitle ||
+      !dialogPrice ||
+      !dialogUnitPrice ||
+      !dialogFrequency ||
+      !dialogSchedule
+    ) {
+      return;
     }
+
+    dialogTitle.textContent = selectedCard.querySelector('h3')?.textContent.trim() || '';
+    dialogPrice.textContent = selectedCard.querySelector('p')?.textContent.trim() || '';
+    dialogUnitPrice.textContent =
+      selectedCard.querySelector('.formula-unit-price')?.textContent.trim() || '';
+    const details = Array.from(selectedCard.querySelectorAll('dl dd'));
+    dialogFrequency.textContent = details[0]?.textContent.trim() || '';
+    dialogSchedule.textContent = details[1]?.textContent.trim() || '';
+    detailsDialog.showModal();
   };
 
   cards.forEach((card) => {
     const btn = card.querySelector('.formula-select-btn');
     if (btn) {
-      btn.addEventListener('click', () => applyPlan(card.dataset.plan, true));
+      btn.addEventListener('click', () => applyPlan(card.dataset.plan));
+    }
+  });
+
+  closeButtons.forEach((button) => {
+    button.addEventListener('click', () => detailsDialog?.close());
+  });
+
+  detailsDialog?.addEventListener('click', (event) => {
+    if (event.target === detailsDialog) {
+      detailsDialog.close();
     }
   });
 
@@ -336,7 +398,7 @@ function initWaitlistForm() {
       WEBHOOK_URL === 'INCOLLA_QUI_L_INDIRIZZO_DI_PRODUZIONE_DEL_WEBHOOK'
     ) {
       showSubmitError(
-        'Invio non eseguito: sostituisci il segnaposto WEBHOOK_URL in cima a script.js con l’indirizzo di produzione del webhook.'
+        'Invio non eseguito: sostituisci il segnaposto WEBHOOK_URL in cima a assets/js/script.js con l’indirizzo di produzione del webhook.'
       );
       return;
     }
